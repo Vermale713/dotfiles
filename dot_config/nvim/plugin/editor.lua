@@ -9,6 +9,7 @@ vim.pack.add {
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/shortcuts/no-neck-pain.nvim" },
 	{ src = "https://github.com/nvim-focus/focus.nvim" },
+	{ src = "https://github.com/timwmillard/sqliteviwer.nvim" },
 
 	-- TODO: replace plenary sometime
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
@@ -17,6 +18,8 @@ vim.pack.add {
 }
 
 -- SETUP PLUGINS
+require('sqlite-viewer').setup()
+
 vim.fn.mkdir(vim.fn.stdpath "data" .. "/notes", "p")
 require("no-neck-pain").setup {
 	width = 100,

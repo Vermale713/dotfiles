@@ -101,7 +101,8 @@ require("conform").setup {
 		json = { "jq", lsp_format = "fallback" },
 		just = { "just", lsp_format = "fallback" },
 		csharp = { "csharpier", lsp_format = "fallback" },
-        python = {"black"},
+        python = { "black" },
+        sql = { "sqlfmt" },
 	},
 }
 vim.keymap.set("n", "<leader>fa", function()

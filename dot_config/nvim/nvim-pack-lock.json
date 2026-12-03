@@ -76,6 +76,10 @@
       "rev": "49f7ee7bf3eb00db52c77f84b15bc69f318bafc1",
       "src": "https://github.com/kvrohit/rasmus.nvim"
     },
+    "sqliteviwer.nvim": {
+      "rev": "6c12cf588c387c81f85528e3bd61f7f1dfab3e88",
+      "src": "https://github.com/timwmillard/sqliteviwer.nvim"
+    },
     "telescope.nvim": {
       "rev": "7d324792b7943e4aa16ad007212e6acc6f9fe335",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
