@@ -1,0 +1,21 @@
+{ aspects, inputs, ... }:
+let
+  vars = import ./_vars.nix;
+in
+{
+  flake.modules.nixos.desktop = {
+    imports = with aspects; [
+      base
+      wsl
+    ];
+
+    networking.hostName = vars.hostname;
+    nixpkgs.hostPlatform = vars.system;
+    system.stateVersion = vars.stateVersion;
+  };
+
+  flake.nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
+    specialArgs = { inherit vars; };
+    modules = [ aspects.desktop ];
+  };
+}
