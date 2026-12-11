@@ -1,8 +1,21 @@
-{ ... }: {
-  flake.modules.nixos.nvim = {
-    programs.neovim = {
-      enable = true;
-      defaultEditor = true;
-    };
+{ inputs, ... }:
+let
+  mkNvim =
+    pkgs:
+    (inputs.nvf.lib.neovimConfiguration {
+      inherit pkgs;
+      modules = [
+        ./_options.nix
+        ./_keymaps.nix
+        ./_diagnostics.nix
+        ./_languages.nix
+      ];
+    }).neovim;
+in
+{
+  flake.modules.nixos.nvim = { pkgs, ... }: {
+    environment.systemPackages = [ (mkNvim pkgs) ];
+    environment.variables.EDITOR = "nvim";
+    environment.variables.VISUAL = "nvim";
   };
 }
