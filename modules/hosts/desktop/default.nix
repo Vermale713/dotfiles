@@ -6,6 +6,7 @@ in
   flake.modules.nixos.desktop = {
     imports = with aspects; [
       base
+      tui
       wsl
     ];
 
