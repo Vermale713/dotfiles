@@ -1,6 +1,6 @@
 { aspects, ... }:
 {
-  flake.modules.nixos.git = {
+  flake.modules.nixos.git = { vars, ... }: {
     imports = [ aspects.hjem ];
 
     programs.git.enable = true;
@@ -9,8 +9,8 @@
       {
         xdg.config.files."git/config".text = ''
           [user]
-            name = Your Name
-            email = you@example.com
+            name = ${vars.git.name}
+            email = ${vars.git.email}
           [init]
             defaultBranch = main
           [pull]

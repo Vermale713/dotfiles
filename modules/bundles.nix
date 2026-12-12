@@ -6,13 +6,15 @@
       users
       cli-base
       hjem
+
       cli
       tui
+      shell
     ];
 
     # all systems have these
     cli.imports = [
-
+      git
     ];
 
     # all systems have these
@@ -20,6 +22,11 @@
       nvim
       btop
       yazi
+    ];
+
+    shell.imports = [
+      zsh
+      starship
     ];
   };
 }
