@@ -6,11 +6,20 @@
       users
       cli-base
       hjem
+      cli
+      tui
+    ];
+
+    # all systems have these
+    cli.imports = [
+
     ];
 
     # all systems have these
     tui.imports = [
       nvim
+      btop
+      yazi
     ];
   };
 }
