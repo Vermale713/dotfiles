@@ -18,6 +18,7 @@
       eza
       fzf
       git
+      just
       ripgrep
       zoxide
     ];
