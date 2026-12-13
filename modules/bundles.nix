@@ -14,7 +14,12 @@
 
     # all systems have these
     cli.imports = [
+      bat
+      eza
+      fzf
       git
+      ripgrep
+      zoxide
     ];
 
     # all systems have these
@@ -24,6 +29,7 @@
       yazi
     ];
 
+    # all system have these
     shell.imports = [
       zsh
       starship
