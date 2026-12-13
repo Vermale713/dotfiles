@@ -7,6 +7,8 @@ in
     imports = with aspects; [
       base
       wsl
+
+      ./_secrets
     ];
 
     networking.hostName = vars.hostname;

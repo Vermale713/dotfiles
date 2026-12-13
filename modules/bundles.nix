@@ -4,7 +4,9 @@
     base.imports = [
       nix
       users
+      secrets
       cli-base
+
       hjem
 
       cli
