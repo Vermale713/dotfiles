@@ -15,6 +15,12 @@
             defaultBranch = main
           [pull]
             rebase = true
+          [gpg]
+            format = ssh
+          [user]
+            signingkey = ~/.ssh/signing
+          [commit]
+            gpgsign = true
         '';
       }
     ];
