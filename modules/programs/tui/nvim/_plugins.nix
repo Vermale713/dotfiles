@@ -122,14 +122,20 @@ in
       friendly-snippets.enable = true;
       setupOpts = {
         keymap = {
-          "<C-s>" = [ "show" "fallback" ];
-          "<Tab>" = [ "select_and_accept" "snippet_forward" "fallback" ];
+          "<C-s>" = [
+            "show"
+            "fallback"
+          ];
+          "<Tab>" = [
+            "select_and_accept"
+            "snippet_forward"
+            "fallback"
+          ];
           "<C-d>" = [ "show_documentation" ];
         };
         cmdline = {
           keymap.preset = "super-tab";
-          completion.menu.auto_show =
-            lib.generators.mkLuaInline "function() return vim.fn.getcmdtype() == ':' end";
+          completion.menu.auto_show = lib.generators.mkLuaInline "function() return vim.fn.getcmdtype() == ':' end";
         };
         appearance.nerd_font_variant = "mono";
         completion = {
@@ -141,7 +147,12 @@ in
             auto_show_delay_ms = 0;
           };
         };
-        sources.default = [ "lsp" "path" "snippets" "buffer" ];
+        sources.default = [
+          "lsp"
+          "path"
+          "snippets"
+          "buffer"
+        ];
       };
     };
 
@@ -150,7 +161,7 @@ in
     formatter.conform-nvim = {
       enable = true;
       setupOpts = {
-        default_format_opts.lsp_format = "fallback";
+        default_format_opts.lsp_format = "never";
         formatters_by_ft = {
           lua = [ "stylua" ];
           typescript = [ "prettier" ];
