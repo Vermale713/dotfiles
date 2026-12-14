@@ -9,6 +9,8 @@ let
         ./_keymaps.nix
         ./_diagnostics.nix
         ./_languages.nix
+        ./_plugins.nix
+        ./_plugins-keymaps.nix
       ];
     }).neovim;
 in

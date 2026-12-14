@@ -1,16 +1,22 @@
 {
   vim = {
+    viAlias = true;
+    vimAlias = true;
+    clipboard = {
+      enable = true;
+      registers = "unnamedplus";
+      providers.wl-copy.enable = true;
+    };
     options = {
-      clipboard = {
-        enable = true;
-        registers = [ "unnamedplus" ];
-      };
       autoread = true;
       exrc = true;
       foldtext = "";
       foldmethod = "expr";
       foldexpr = "v:lua.vim.lsp.foldexpr()";
       foldlevel = 99;
+      foldcolumn = "auto:1";
+      mousescroll = "ver:1,hor:1";
+      fillchars = "eob:‿,fold: ,foldopen:▼,foldsep:⸽,foldclose:⏵";
       termguicolors = true;
       number = true;
       relativenumber = true;
