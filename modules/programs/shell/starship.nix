@@ -4,7 +4,8 @@
     imports = [ aspects.hjem ];
 
     hjem.extraModules = [
-      ({ lib, pkgs, ... }:
+      (
+        { lib, pkgs, ... }:
         let
           accent = "blue";
         in
@@ -82,7 +83,8 @@
               eval "$(${pkgs.starship}/bin/starship init zsh)"
             fi
           '';
-        })
+        }
+      )
     ];
   };
 }
