@@ -1,7 +1,9 @@
-{config,vars,...}: let 
-    username = vars.username;
-    home = config.users.users.${username}.home;
-in {
+{ config, vars, ... }:
+let
+  inherit (vars) username;
+  home = config.users.users.${username}.home;
+in
+{
   sops = {
     defaultSopsFile = ./secrets.yaml;
     secrets = {

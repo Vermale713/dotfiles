@@ -16,8 +16,12 @@ let
 in
 {
   flake.modules.nixos.nvim = { pkgs, ... }: {
-    environment.systemPackages = [ (mkNvim pkgs) ];
-    environment.variables.EDITOR = "nvim";
-    environment.variables.VISUAL = "nvim";
+    environment = {
+      systemPackages = [ (mkNvim pkgs) ];
+      variables = {
+        EDITOR = "nvim";
+        VISUAL = "nvim";
+      };
+    };
   };
 }

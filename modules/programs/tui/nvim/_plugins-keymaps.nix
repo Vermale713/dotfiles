@@ -1,4 +1,4 @@
-{ ... }:
+_:
 let
   tel = key: cmd: desc: {
     mode = "n";
