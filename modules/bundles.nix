@@ -38,5 +38,9 @@
       zsh
       starship
     ];
+
+    dev.imports = [
+      devenv
+    ];
   };
 }

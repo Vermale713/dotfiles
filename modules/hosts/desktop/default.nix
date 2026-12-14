@@ -7,6 +7,7 @@ in
     imports = with aspects; [
       base
       wsl
+      dev
 
       ./_secrets
     ];

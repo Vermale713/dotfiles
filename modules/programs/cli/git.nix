@@ -22,6 +22,15 @@
           [commit]
             gpgsign = true
         '';
+        xdg.config.files."git/ignore".text = ''
+          devenv / direnv
+          .devenv/
+          .direnv/
+          .devenv.flake.nix
+          devenv.local.nix
+          devenv.local.yaml
+          .pre-commit-config.yaml
+        '';
       }
     ];
   };
