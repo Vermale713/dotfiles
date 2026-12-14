@@ -20,7 +20,20 @@ in
 {
   vim = {
     # ── Telescope (keymaps live in _plugin-keymaps.nix) ──────────────
-    telescope.enable = true;
+    telescope = {
+      enable = true;
+      setupOpts.defaults.vimgrep_arguments = lib.mkForce [
+        (lib.getExe pkgs.ripgrep)
+        "--color=never"
+        "--no-heading"
+        "--with-filename"
+        "--line-number"
+        "--column"
+        "--smart-case"
+        "--hidden"
+        "--glob=!.git/"
+      ];
+    };
 
     # ── Oil file explorer ───────────────────────────────────────────
     utility.oil-nvim = {
