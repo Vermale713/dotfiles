@@ -1,5 +1,8 @@
-{ pkgs, lib, ... }:
-
+{
+  pkgs,
+  lib,
+  ...
+}:
 let
   # Not in nixpkgs: build it from the rev in the old nvim-pack-lock.json.
   # First build will fail with the real hash; paste it over lib.fakeHash.
@@ -120,6 +123,15 @@ in
     autocomplete.blink-cmp = {
       enable = true;
       friendly-snippets.enable = true;
+      mappings = {
+        next = null;
+        previous = null;
+        confirm = null;
+        complete = null;
+        close = null;
+        scrollDocsUp = null;
+        scrollDocsDown = null;
+      };
       setupOpts = {
         keymap = {
           "<C-s>" = [

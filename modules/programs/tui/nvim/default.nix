@@ -11,6 +11,7 @@ let
         ./_languages.nix
         ./_plugins.nix
         ./_plugins-keymaps.nix
+        ./_devenv.nix
       ];
     }).neovim;
 in

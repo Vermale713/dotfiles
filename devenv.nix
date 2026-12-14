@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
   packages = with pkgs; [
     nixfmt
     statix
@@ -6,6 +7,10 @@
     sops
     age
   ];
+
+  env.NVIM_DEVENV = builtins.toJSON {
+    formatters.nix = [ "nixfmt" ];
+  };
 
   git-hooks.hooks = {
     nixfmt.enable = true;
