@@ -71,7 +71,8 @@
               gc = "git commit";
               gp = "git push";
               gpl = "git pull";
-              gs = "git status";
+              gs = "git status --short";
+              gsl = "git status";
               gd = "git diff";
               gco = "git checkout";
               gcb = "git checkout -b";
