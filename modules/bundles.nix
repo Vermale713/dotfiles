@@ -19,6 +19,8 @@
     # all systems have these
     cli.imports = [
       bat
+      claude-code
+      codex
       eza
       fzf
       git
