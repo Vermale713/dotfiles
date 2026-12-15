@@ -206,6 +206,19 @@
                   bindkey "^[[A" history-substring-search-up
                   bindkey "^[[B" history-substring-search-down
                 '')
+
+                (lib.mkOrder 1400 ''
+                  # Keep WezTerm's working directory in sync with the shell
+                  function __wezterm_osc7() {
+                    if hash wezterm 2>/dev/null; then
+                      wezterm set-working-directory 2>/dev/null && return
+                    fi
+
+                    printf "\033]7;file://%s%s\033\\" "''${HOSTNAME}" "''${PWD}"
+                  }
+
+                  precmd_functions+=(__wezterm_osc7)
+                '')
               ];
             };
           }
