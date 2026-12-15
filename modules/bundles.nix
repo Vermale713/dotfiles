@@ -31,7 +31,7 @@
     tui.imports = [
       nvim
       btop
-      yazi
+      elio
     ];
 
     # all system have these

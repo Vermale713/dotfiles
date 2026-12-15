@@ -18,7 +18,7 @@ in
   };
 
   flake.nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit vars; };
+    specialArgs = { inherit vars inputs; };
     modules = [ aspects.desktop ];
   };
 }
