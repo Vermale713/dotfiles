@@ -25,10 +25,9 @@
               ];
             };
 
-            # zsh-vi-mode resets keybindings on init, so register fzf's
-            # bindings (Ctrl-T, Ctrl-R, Alt-C) to run after it
+            # Install fzf's key bindings after selecting the Emacs keymap.
             zsh.initContent = lib.mkOrder 1050 ''
-              zvm_after_init_commands+=('source <(${pkgs.fzf}/bin/fzf --zsh)')
+              source <(${pkgs.fzf}/bin/fzf --zsh)
             '';
           }
         )

@@ -113,24 +113,14 @@
                   HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
                 '')
 
-                (lib.mkOrder 550 ''
-                  function zvm_config() {
-                    ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
-                    ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-                    ZVM_VISUAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-
-                    ZVM_VI_HIGHLIGHT_BACKGROUND=none
-                    ZVM_VI_HIGHLIGHT_FOREGROUND=none
-                    ZVM_VI_HIGHLIGHT_EXTRASTYLE=none
-                  }
+                (lib.mkOrder 560 ''
+                  bindkey -e
                 '')
 
                 (lib.mkOrder 570 ''
                   source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
                   ZSH_AUTOSUGGEST_STRATEGY=(history)
                   ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${h "base03"}" # theme
-
-                  source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
                 '')
 
                 (lib.mkOrder 600 ''
@@ -166,12 +156,6 @@
                   zstyle ':completion:*' menu select
                   zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-                  zvm_after_init() {
-                    bindkey '^[[1;5C' forward-word
-                    bindkey '^[[1;5D' backward-word
-                    bindkey '^[[A' history-substring-search-up
-                    bindkey '^[[B' history-substring-search-down
-                  }
                 ''
 
                 (lib.mkOrder 1200 (
@@ -203,6 +187,8 @@
                   ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${h "base08"}"
 
                   source ${pkgs.zsh-history-substring-search}/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+                  bindkey '^[[1;5C' forward-word
+                  bindkey '^[[1;5D' backward-word
                   bindkey "^[[A" history-substring-search-up
                   bindkey "^[[B" history-substring-search-down
                 '')
