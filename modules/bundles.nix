@@ -9,6 +9,7 @@
       secrets
       cli-base
       hjem
+      theme
 
       cli
       tui

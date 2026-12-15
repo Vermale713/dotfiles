@@ -1,7 +1,7 @@
 { inputs, ... }:
 let
   mkNvim =
-    pkgs:
+    { pkgs, colors }:
     (inputs.nvf.lib.neovimConfiguration {
       inherit pkgs;
       modules = [
@@ -12,17 +12,28 @@ let
         ./_plugins.nix
         ./_plugins-keymaps.nix
         ./_devenv.nix
+        (import ./_theme.nix {
+          inherit (pkgs) lib;
+          inherit colors;
+        })
       ];
     }).neovim;
 in
 {
-  flake.modules.nixos.nvim = { pkgs, ... }: {
-    environment = {
-      systemPackages = [ (mkNvim pkgs) ];
-      variables = {
-        EDITOR = "nvim";
-        VISUAL = "nvim";
+  flake.modules.nixos.nvim =
+    { config, pkgs, ... }:
+    {
+      environment = {
+        systemPackages = [
+          (mkNvim {
+            inherit pkgs;
+            inherit (config.theme) colors;
+          })
+        ];
+        variables = {
+          EDITOR = "nvim";
+          VISUAL = "nvim";
+        };
       };
     };
-  };
 }
