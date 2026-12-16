@@ -1,0 +1,20 @@
+default_permissions = "development"
+approval_policy = "never"
+
+# No dynamic workspace roots. A nested launch must not reopen personal files.
+[permissions.development.filesystem]
+":root" = "read"
+":slash_tmp" = "write"
+"/mnt/d/dev/vermale" = "read"
+"/mnt/d/dev/ai" = "write"
+"~/dev" = "write"
+"~/.dotfiles" = "write"
+"~/.cache/dev" = "write"
+"~/dev/.git" = "read"
+"~/.dotfiles/.git" = "read"
+
+[permissions.development.network]
+enabled = false
+
+[features]
+memories = false
