@@ -5,6 +5,7 @@ let
     (inputs.nvf.lib.neovimConfiguration {
       inherit pkgs;
       modules = [
+        { vim.package = inputs.neovim-nightly.packages.${pkgs.stdenv.hostPlatform.system}.neovim; }
         ./_options.nix
         ./_keymaps.nix
         ./_diagnostics.nix
