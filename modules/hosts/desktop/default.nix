@@ -13,6 +13,7 @@ in
     ];
 
     networking.hostName = vars.hostname;
+    time.timeZone = "Australia/Perth";
     nixpkgs.hostPlatform = vars.system;
     system.stateVersion = vars.stateVersion;
   };
