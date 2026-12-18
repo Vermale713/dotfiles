@@ -138,7 +138,7 @@
         mode = "n";
         silent = true;
         action = "gcc";
-        noremap = true;
+        noremap = false;
         desc = "Toggle comment";
       }
       {
@@ -146,7 +146,7 @@
         mode = "v";
         silent = true;
         action = "gc";
-        noremap = true;
+        noremap = false;
         desc = "Toggle comment";
       }
     ];
