@@ -147,6 +147,14 @@ in
       };
       setupOpts = {
         keymap = {
+          "<C-n>" = [
+            "select_next"
+            "fallback_to_mappings"
+          ];
+          "<C-p>" = [
+            "select_prev"
+            "fallback_to_mappings"
+          ];
           "<C-s>" = [
             "show"
             "fallback"
