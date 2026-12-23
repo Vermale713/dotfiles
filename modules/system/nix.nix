@@ -4,6 +4,14 @@ _: {
       "nix-command"
       "flakes"
     ];
+
+    nix.gc = {
+      automatic = true;
+      dates = "Sun 03:00";
+      options = "--delete-older-than 30d";
+      persistent = true;
+    };
+
     # programs.nh = {
     #   enable = true;
     #   flake = config.nixy.configDirectory;
