@@ -17,6 +17,15 @@ in
         mode = "0600";
         path = "${home}/.ssh/signing";
       };
+      ssh-servatron-key = {
+        owner = username;
+        mode = "0600";
+        path = "${home}/.ssh/servatron";
+      };
+      nix-deployment-key = {
+        owner = "root";
+        mode = "0400";
+      };
     };
   };
 }
