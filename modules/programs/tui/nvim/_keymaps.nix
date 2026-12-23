@@ -2,6 +2,17 @@
   vim = {
     globals.mapleader = " ";
 
+    luaConfigRC.write-aliases = ''
+      for _, alias in ipairs({ "W", "Wa", "WA", "Wq", "WQ", "Wqa", "WQa", "WQA" }) do
+        vim.keymap.set("ca", alias, function()
+          if vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == alias then
+            return alias:lower()
+          end
+          return alias
+        end, { expr = true })
+      end
+    '';
+
     keymaps = [
       {
         key = "<leader>pv";
