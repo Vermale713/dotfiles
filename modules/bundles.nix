@@ -42,8 +42,13 @@
       starship
     ];
 
-    dev.imports = [
-      devenv
-    ];
+    dev = {
+      imports = [
+        devenv
+      ];
+
+      programs.nix-ld.enable = true;
+    };
+
   };
 }
