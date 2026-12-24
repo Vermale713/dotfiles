@@ -26,6 +26,7 @@ in
     {
       environment = {
         systemPackages = [
+          pkgs.inotify-tools
           (mkNvim {
             inherit pkgs;
             inherit (config.theme) colors;

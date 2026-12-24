@@ -1,5 +1,15 @@
 _: {
   vim.luaConfigPost = ''
+    vim.lsp.config("*", {
+      capabilities = {
+        workspace = {
+          didChangeWatchedFiles = {
+            dynamicRegistration = true,
+          },
+        },
+      },
+    })
+
     local raw = vim.env.NVIM_DEVENV
     if raw and raw ~= "" then
       local ok, cfg = pcall(vim.json.decode, raw)
