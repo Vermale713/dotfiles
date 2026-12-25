@@ -23,6 +23,13 @@ _: {
           callback = function()
             local has, conform = pcall(require, "conform")
             if has then
+              for name, formatter in pairs(cfg.formatterDefinitions or {}) do
+                if formatter.root_markers then
+                  formatter.cwd = require("conform.util").root_file(formatter.root_markers)
+                  formatter.root_markers = nil
+                end
+                conform.formatters[name] = formatter
+              end
               for ft, fmts in pairs(cfg.formatters or {}) do
                 conform.formatters_by_ft[ft] = fmts
               end
