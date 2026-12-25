@@ -31,6 +31,11 @@ in
     (tel "<leader>sd" "diagnostics" "Telescope open diagnostics")
     (tel "<leader>cs" "colorscheme" "Telescope open colorscheme")
 
+    # Overseer
+    (cmd "<leader>tr" "<cmd>OverseerRun<cr>" "Run a project task")
+    (cmd "<leader>ts" "<cmd>OverseerShell<cr>" "Run a shell command as a task")
+    (cmd "<leader>tt" "<cmd>OverseerToggle<cr>" "Toggle task list")
+
     # Other plugins
     (cmd "<leader>gl" "<cmd>LazyGit<cr>" "LazyGit")
     (cmd "\\" "<cmd>Oil<cr>" "Oil file explorer")

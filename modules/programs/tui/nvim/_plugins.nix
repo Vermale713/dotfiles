@@ -219,6 +219,11 @@ in
         package = pkgs.vimPlugins.lazygit-nvim;
       };
 
+      overseer = {
+        package = pkgs.vimPlugins.overseer-nvim;
+        setup = "require('overseer').setup {}";
+      };
+
       blink-indent = {
         package = pkgs.vimPlugins.blink-indent;
         setup = "require('blink.indent').setup {}";
